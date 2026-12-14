@@ -27,7 +27,7 @@ header.top{background:var(--maroon);color:#fff;border-bottom:4px solid var(--ora
 .poolbtn{display:none}
 /* layout */
 .layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;padding:14px;align-items:start}
-aside#pool{background:#fff;border:1px solid var(--line);border-radius:12px;position:sticky;top:96px;max-height:calc(100vh - 110px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 4px rgba(74,20,28,.08)}
+aside#pool{background:#fff;border:1px solid var(--line);border-radius:12px;position:sticky;top:calc(var(--hdr,96px) + 10px);max-height:calc(100vh - var(--hdr,96px) - 24px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 4px rgba(74,20,28,.08)}
 .pool-h{padding:10px 12px;background:var(--cream2);border-bottom:1px solid var(--line)}
 .pool-h h2{margin:0 0 6px;font-size:14px;color:var(--maroon);letter-spacing:.05em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
 .pool-h h2 span{font-size:12px;color:var(--mute);font-weight:600;text-transform:none;letter-spacing:0}
@@ -51,7 +51,7 @@ body.tab-field #viewField,body.tab-pitch #viewPitch{display:block}
 .tok .t1{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px;white-space:nowrap}
 .tok .nm{overflow:hidden;text-overflow:ellipsis}
 .tok .yr{margin-left:auto;background:var(--maroon);color:#fff;border-radius:4px;font-size:10px;font-weight:700;padding:1px 4px}
-.tok .t2{font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:22px;min-height:14px}
+.tok .t2{font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:48px;min-height:14px}
 .tok .no{color:var(--maroon);font-weight:800;margin-right:5px}
 .pb{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--orange);color:#fff;font-size:10px;font-weight:800;flex:none}
 .tok .cnt{position:absolute;right:3px;bottom:3px;background:var(--orange);color:#fff;border-radius:9px;min-width:18px;height:18px;padding:0 5px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -63,7 +63,7 @@ body.tab-field #viewField,body.tab-pitch #viewPitch{display:block}
 .ghost{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.35);transform-origin:center;opacity:.97}
 .tok.lg{padding:10px 12px;border-left-width:6px}
 .tok.lg .t1{font-size:16px;flex-wrap:wrap;row-gap:2px}.tok.lg .nm{white-space:normal;overflow:visible}
-.tok.lg .t2{font-size:12px;margin-top:4px;white-space:normal;padding-right:24px}
+.tok.lg .t2{font-size:12px;margin-top:4px;white-space:normal;padding-right:52px}
 .tok.lg .yr{font-size:11px}
 .tok.md .t1{font-size:14px}
 /* slots */
@@ -153,7 +153,7 @@ body.selecting .layout{padding-bottom:110px}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{background:#fff}
- header.top,aside#pool,#selbar,#toast,.legend,.noprint{display:none!important}
+ header.top,aside#pool,#selbar,#toast,.legend,.noprint,.modal{display:none!important}
  .layout{display:block;padding:0}
  .view{display:block!important}
  #viewPitch{break-before:page;page-break-before:always}
@@ -167,7 +167,7 @@ body.selecting .layout{padding-bottom:110px}
  .pos[data-pos=CF]{left:50%;top:13%}.pos[data-pos=LF]{left:15%;top:27%}.pos[data-pos=RF]{left:85%;top:27%}
  .pos[data-pos=SS]{left:34.5%;top:49%}.pos[data-pos="2B"]{left:65.5%;top:49%}.pos[data-pos="3B"]{left:14%;top:65%}
  .pos[data-pos="1B"]{left:86%;top:65%}.pos[data-pos=C]{left:50%;top:85%}.pos[data-pos=DH]{left:87%;top:85%}
- .tok .x,.tok .cnt{display:none!important}
+ .tok .x,.tok .cnt,.tok .ed{display:none!important}
  .tok{box-shadow:none;min-height:29px;padding:1px 5px}
  .tok .t2{margin-top:0;min-height:0}
  .pos{gap:2px}.pos h3{font-size:13px}
@@ -182,133 +182,293 @@ body.selecting .layout{padding-bottom:110px}
  .bullpen .slot .sb,.closer .slot .sb{min-height:.75in}
  .bullpen .tok,.closer .tok{min-height:.75in}
 }
+
+/* v2: team bar, edit icon, modal */
+.teambar{display:flex;align-items:center;gap:10px 16px;padding:0 14px 8px;flex-wrap:wrap}
+.teams{display:inline-flex;gap:4px;margin-right:auto}
+.teams button{border:0;border-bottom:4px solid transparent;background:rgba(255,255,255,.08);color:#f1d9d9;padding:8px 20px 6px;border-radius:10px 10px 0 0;font-weight:800;letter-spacing:.06em;font-size:15px;min-height:42px}
+.teams button[aria-selected=true]{background:var(--cream);color:var(--maroon);border-bottom-color:var(--orange)}
+.teambar .tabs{margin-left:auto}
+.tok .ed{position:absolute;right:28px;bottom:3px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(242,103,34,.16);color:var(--orange-d);font-size:13px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.tok .ed:hover{background:var(--orange);color:#fff}
+.tok.pool .ed{right:3px}
+.tok.pool .cnt{right:28px}
+.pool-h .prow{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.pbtn{border:1px solid var(--orange);background:var(--orange);color:#fff;border-radius:8px;padding:6px 10px;font-weight:700;font-size:12px;min-height:32px}
+.pbtn.g{background:#fff;color:var(--orange-d)}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(42,26,29,.6);display:flex;align-items:center;justify-content:center;padding:10px}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:14px;border-top:6px solid var(--orange);width:min(580px,100%);max-height:calc(100vh - 20px);overflow:auto;padding:14px 18px 16px;box-shadow:0 12px 40px rgba(0,0,0,.4);outline:0}
+.mbox h2{margin:0 0 2px;color:var(--maroon);font-size:19px;letter-spacing:.03em;text-transform:uppercase}
+.msub{margin:0 0 10px;font-size:12px;color:var(--mute);line-height:1.4}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.fgrid label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--maroon);min-width:0}
+.fgrid .wide{grid-column:1/-1}
+.fgrid input,.fgrid select,.fgrid textarea{font:inherit;font-size:16px;font-weight:400;padding:8px;border:1px solid #cdbba3;border-radius:8px;background:#fff;color:var(--ink);width:100%;min-height:40px}
+.fgrid textarea{min-height:64px;resize:vertical}
+.fgrid input:focus,.fgrid select:focus,.fgrid textarea:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+.tag{display:inline-block;background:var(--orange);color:#fff;font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+.was{font-weight:600;color:var(--mute);font-size:11px;margin-left:5px}
+.ferr{color:#b3261e;font-size:13px;font-weight:700;min-height:18px;margin-top:8px}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.mbtns .sp{flex:1}
+.mb{border:1px solid var(--maroon);background:#fff;color:var(--maroon);border-radius:8px;padding:9px 14px;font-weight:700;min-height:40px}
+.mb.pri{background:var(--orange);border-color:var(--orange);color:#fff}
+.mb.dan{border-color:#b3261e;color:#b3261e}
+.rmlist{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.rmrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-left:5px solid var(--maroon);border-radius:8px;padding:6px 10px}
+.rmrow b{flex:1;min-width:0}
+.rmrow small{color:var(--mute);display:block;font-weight:600}
+body.modal-open{overflow:hidden}
+#selbar .g2{background:rgba(255,255,255,.15)}
+@media (max-width:760px){header.top{position:static}.teams button{padding:8px 14px 6px}.teambar{padding:0 8px 6px}.fgrid{gap:8px}.mbox{padding:12px 12px 14px}}
 </style>
 </head>
 <body class="tab-field">
 <header class="top">
  <div class="row">
   <div class="brand">WILLIAM BYRD BASEBALL · DEPTH CHART<small>2026–27 · TERRIERS</small></div>
-  <div class="tabs" role="tablist" aria-label="Chart">
-   <button role="tab" id="tabField" data-tab="field" aria-selected="true">Field</button>
-   <button role="tab" id="tabPitch" data-tab="pitch" aria-selected="false">Pitching</button>
-  </div>
   <div class="btns">
    <button class="btn poolbtn" id="btnPool">Roster</button>
    <button class="btn" id="btnPrint">Print</button>
    <button class="btn" id="btnExport">Export JSON</button>
    <button class="btn" id="btnImport">Import JSON</button>
+   <button class="btn" id="btnCsv">Export roster CSV</button>
    <button class="btn warn" id="btnReset">Reset</button>
    <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
   </div>
   <div class="saved" id="saved">Last saved: —</div>
  </div>
+ <div class="teambar">
+  <div class="teams" role="tablist" aria-label="Team">
+   <button role="tab" id="teamV" data-team="V" aria-selected="true">Varsity</button>
+   <button role="tab" id="teamJV" data-team="JV" aria-selected="false">JV</button>
+   <button role="tab" id="teamMS" data-team="MS" aria-selected="false">MS</button>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Chart">
+   <button role="tab" id="tabField" data-tab="field" aria-selected="true">Field</button>
+   <button role="tab" id="tabPitch" data-tab="pitch" aria-selected="false">Pitching</button>
+  </div>
+ </div>
 </header>
 <div class="layout">
  <aside id="pool" aria-label="Roster pool">
   <div class="pool-h">
-   <h2>Roster <span id="poolCount"></span></h2>
+   <h2><b id="poolTitle">Roster</b> <span id="poolCount"></span></h2>
+   <div class="prow"><button class="pbtn" id="btnAdd">+ Add player</button><button class="pbtn g" id="btnRemoved">Removed players (0)</button></div>
    <input id="q" type="search" placeholder="Search players" autocomplete="off" aria-label="Search players">
    <div class="chips" id="chips"></div>
-   <div class="poolhint">Drag a player into a slot (touch: press and hold, then drag), or tap a player and then tap a slot. Orange number = spots held on this chart.</div>
+   <div class="poolhint">Drag a player into a slot (touch: press and hold, then drag), or tap a player and then tap a slot. Orange number = spots held on this team's chart. Tap the pencil to edit a player.</div>
   </div>
   <div id="poolList"></div>
  </aside>
  <main>
   <section class="view" id="viewField">
-   <div class="print-only"><span>WILLIAM BYRD BASEBALL · DEPTH CHART — FIELD</span><small class="pdate"></small></div>
+   <div class="print-only"><span class="ptF">WILLIAM BYRD BASEBALL · VARSITY DEPTH CHART — FIELD</span><small class="pdate"></small></div>
    <div class="fieldwrap"><div class="field" id="field"></div></div>
-   <div class="legend"><span><span class="pb">P</span> pitches (self-reported)</span><span>Each position holds a 1st, 2nd and 3rd choice. A player can be listed at more than one position.</span></div>
+   <div class="legend"><span><span class="pb">P</span> pitches</span><span>Each position holds a 1st, 2nd and 3rd choice. A player can be listed at more than one position, and on more than one team.</span></div>
   </section>
   <section class="view" id="viewPitch">
-   <div class="print-only"><span>WILLIAM BYRD BASEBALL · DEPTH CHART — PITCHING</span><small class="pdate"></small></div>
+   <div class="print-only"><span class="ptP">WILLIAM BYRD BASEBALL · VARSITY DEPTH CHART — PITCHING</span><small class="pdate"></small></div>
    <div class="pitchwrap" id="pitch"></div>
-   <div class="legend"><span><span class="pb">P</span> pitches (self-reported)</span><span>Any player can be placed here; pitchers are listed first in the roster. A player can hold one pitching spot.</span></div>
+   <div class="legend"><span><span class="pb">P</span> pitches</span><span>Any player can be placed here; pitchers are listed first in the roster. A player can hold one pitching spot per team.</span></div>
   </section>
  </main>
 </div>
-<div id="selbar"><div class="info" id="selInfo"></div><button class="g" id="selRemove" style="display:none">Remove from slot</button><button id="selCancel">Cancel</button></div>
+<div id="selbar"><div class="info" id="selInfo"></div><button class="g2" id="selEdit">Edit player</button><button class="g" id="selRemove" style="display:none">Remove from slot</button><button id="selCancel">Cancel</button></div>
 <div id="toast" role="status"></div>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1"></div></div>
 <script>
 (function(){
 'use strict';
 var ROSTER = [{"id":"hudson-cain-2027","first":"Hudson","last":"Cain","full":"Hudson Cain","grad":2027,"gradeTxt":"12","num":"8","level":"V","p1":"Outfield","p2":"Corner Infield","pitches":"Yes","throws":"Right","bats":"Left","coach":["P","OF"],"rank":7},{"id":"chase-daugherty-2027","first":"Chase","last":"Daugherty","full":"Chase Daugherty","grad":2027,"gradeTxt":"12","num":"15","level":"V","p1":"Catching","p2":"Corner Infield","pitches":"No","throws":"Right","bats":"Right","coach":["C","CNF","OF"],"rank":null},{"id":"brayden-henritze-2027","first":"Brayden","last":"Henritze","full":"Braedyn Markus Ray Henritze","grad":2027,"gradeTxt":"12","num":null,"level":null,"p1":"Outfield","p2":"Corner Infield","pitches":"Yes","throws":"Right","bats":"Right","coach":["OF","P"],"rank":11},{"id":"wyatt-jacobsen-2027","first":"Wyatt","last":"Jacobsen","full":"Wyatt Paul Jacobsen","grad":2027,"gradeTxt":"12","num":"17","level":"V","p1":"Corner Infield","p2":"Outfield","pitches":"Yes","throws":"Left","bats":"Left","coach":["CNF","P"],"rank":12},{"id":"austin-kroner-2027","first":"Austin","last":"Kroner","full":"Austin Kroner","grad":2027,"gradeTxt":"12","num":"3","level":"V","p1":"Outfield","p2":"Outfield","pitches":"No","throws":"Right","bats":"Right","coach":["OF"],"rank":null},{"id":"joe-madonna-2027","first":"Joe","last":"Madonna","full":"Joseph Madonna","grad":2027,"gradeTxt":"12","num":"10","level":"V","p1":"Middle Infield","p2":"Corner Infield","pitches":"Yes","throws":"Right","bats":"Right","coach":["INF","OF","P"],"rank":4},{"id":"noah-spradlin-2027","first":"Noah","last":"Spradlin","full":"Noah Spradlin","grad":2027,"gradeTxt":"12","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"caden-howell-2028","first":"Caden","last":"Howell","full":"Caden Howell","grad":2028,"gradeTxt":"11","num":"12","level":"JV","p1":"Outfield","p2":"Corner Infield","pitches":"Yes","throws":"Right","bats":"Right","coach":["CNF","OF"],"rank":null},{"id":"greyson-bradford-2028","first":"Greyson","last":"Bradford","full":"Greyson Bradford","grad":2028,"gradeTxt":"11","num":"14","level":"JV","p1":"Outfield","p2":"Corner Infield","pitches":"No","throws":"Right","bats":"Right","coach":["P","INF"],"rank":15},{"id":"bradley-counts-2028","first":"Bradley","last":"Counts","full":"Bradley Matthew Counts","grad":2028,"gradeTxt":"11","num":"7","level":"V","p1":"Middle Infield","p2":"Catching","pitches":"Yes","throws":"Right","bats":"Right","coach":["P","INF","C"],"rank":5},{"id":"braylon-dent-2028","first":"Braylon","last":"Dent","full":"Braylon Carson Dent","grad":2028,"gradeTxt":"11","num":"1","level":"JV","p1":"Middle Infield","p2":"Corner Infield","pitches":"Yes","throws":"Right","bats":"Left","coach":["P","INF"],"rank":14},{"id":"jack-mills-2028","first":"Jack","last":"Mills","full":"Jack Mills","grad":2028,"gradeTxt":"11","num":"22","level":"JV","p1":"Corner Infield","p2":"Corner Infield","pitches":"Yes","throws":"Right","bats":"Right","coach":["CNF","P"],"rank":19},{"id":"ryan-witcher-2028","first":"Ryan","last":"Witcher","full":"Ryan Witcher","grad":2028,"gradeTxt":"11","num":"4","level":"JV","p1":"Outfield","p2":"Corner Infield","pitches":"Yes","throws":"Left","bats":"Left","coach":["OF","CNF"],"rank":null},{"id":"zach-camden-2029","first":"Zach","last":"Camden","full":"Zachary Todd Camden","grad":2029,"gradeTxt":"10","num":"9","level":"JV","p1":"Catching","p2":"Outfield","pitches":"No","throws":"Right","bats":"Switch","coach":["C","OF"],"rank":null},{"id":"reid-divers-2029","first":"Reid","last":"Divers","full":"Reid Divers","grad":2029,"gradeTxt":"10","num":"5","level":"JV","p1":"Middle Infield","p2":"Outfield","pitches":"Yes","throws":"Right","bats":"Right","coach":["U","P"],"rank":13},{"id":"michael-dixon-2029","first":"Michael","last":"Dixon","full":"Michael Dixon","grad":2029,"gradeTxt":"10","num":"7","level":"JV","p1":"Middle Infield","p2":"Outfield","pitches":"Yes","throws":"Right","bats":"Right","coach":["INF","OF"],"rank":null},{"id":"noah-flynn-2029","first":"Noah","last":"Flynn","full":"Noah Sperry Flynn","grad":2029,"gradeTxt":"10","num":null,"level":null,"p1":"Outfield","p2":null,"pitches":"No","throws":"Left","bats":"Left","coach":["OF"],"rank":null},{"id":"carter-gray-2029","first":"Carter","last":"Gray","full":"Carter Gray","grad":2029,"gradeTxt":"10","num":null,"level":"V/JV","p1":"Outfield","p2":"Catching","pitches":"Yes","throws":"Right","bats":"Right","coach":["INF","P"],"rank":null},{"id":"josh-hale-2029","first":"Josh","last":"Hale","full":"Josh Hale","grad":2029,"gradeTxt":"10","num":"13","level":"JV","p1":"Corner Infield","p2":"Corner Infield","pitches":"Yes","throws":"Right","bats":"Right","coach":["Unlisted"],"rank":null},{"id":"briggs-kotz-2029","first":"Briggs","last":"Kotz","full":"Briggs Kotz","grad":2029,"gradeTxt":"10","num":"3","level":"JV","p1":"Corner Infield","p2":"Outfield","pitches":"No","throws":"Right","bats":"Right","coach":["Unlisted"],"rank":null},{"id":"bryce-moding-2029","first":"Bryce","last":"Moding","full":"Bryce Moding","grad":2029,"gradeTxt":"10","num":"4","level":"V/JV","p1":"Middle Infield","p2":"Middle Infield","pitches":"Yes","throws":"Right","bats":"Right","coach":["INF","P"],"rank":16},{"id":"ethan-sink-2029","first":"Ethan","last":"Sink","full":"Ethan Cole Sink","grad":2029,"gradeTxt":"10","num":"2","level":"JV","p1":"Catching","p2":"Middle Infield","pitches":"Yes","throws":"Right","bats":"Right","coach":["C","MIF","P"],"rank":18},{"id":"zach-taylor-2029","first":"Zach","last":"Taylor","full":"Zach Taylor","grad":2029,"gradeTxt":"10","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"nick-trettner-2029","first":"Nick","last":"Trettner","full":"Nick Trettner","grad":2029,"gradeTxt":"10","num":"6","level":"JV","p1":"Outfield","p2":"Outfield","pitches":"Yes","throws":"Right","bats":"Right","coach":["OF","P"],"rank":17},{"id":"bryce-patrick-2030","first":"Bryce","last":"Patrick","full":"Bryce Derek Patrick","grad":2030,"gradeTxt":"9","num":"16","level":"JV","p1":"Corner Infield","p2":"Corner Infield","pitches":"Yes","throws":"Right","bats":"Right","coach":null,"rank":null},{"id":"brooks-walker-2030","first":"Brooks","last":"Walker","full":"Brooks Walker","grad":2030,"gradeTxt":"9","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"ryan-walker-2030","first":"Ryan","last":"Walker","full":"Ryan Walker","grad":2030,"gradeTxt":"9","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"noah-burwell-2030","first":"Noah","last":"Burwell","full":"Noah Burwell","grad":2030,"gradeTxt":"9","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"nate-gray-2031","first":"Nate","last":"Gray","full":"Nate Gray","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"rylan-jordan-lewey-2030","first":"Rylan","last":"Jordan Lewey","full":"Rylan Jordan Lewey","grad":2030,"gradeTxt":"9","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"jack-morris-2030","first":"Jack","last":"Morris","full":"Jack Morris","grad":2030,"gradeTxt":"9","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"greylin-peters-2030","first":"Greylin","last":"Peters","full":"Greylin Alec Peters","grad":2030,"gradeTxt":"9","num":null,"level":null,"p1":"Outfield","p2":"Middle Infield","pitches":"Yes","throws":"Right","bats":"Right","coach":null,"rank":null},{"id":"peyton-underwood-2030","first":"Peyton","last":"Underwood","full":"Peyton Underwood","grad":2030,"gradeTxt":"9","num":"15","level":"JV","p1":"Corner Infield","p2":"Outfield","pitches":"Yes","throws":"Right","bats":"Left","coach":null,"rank":null},{"id":"angel-alatorre-2030","first":"Angel","last":"Alatorre","full":"Angel Alatorre","grad":2030,"gradeTxt":"9","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"brennan-leary-2030","first":"Brennan","last":"Leary","full":"Brennan Leary","grad":2030,"gradeTxt":"9","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"jacob-tingler-2031","first":"Jacob","last":"Tingler","full":"Jacob Tingler","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"jace-jenelle-2031","first":"Jace","last":"Jenelle","full":"Jace Jenelle","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"liam-krista-2031","first":"Liam","last":"Krista","full":"Liam Krista","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"bentley-oliver-2031","first":"Bentley","last":"Oliver","full":"Bentley Oliver","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"christian-reeves-2031","first":"Christian","last":"Reeves","full":"Christian Reeves","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"dalton-damiano-2031","first":"Dalton","last":"Damiano","full":"Dalton Damiano","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"gabe-griego-2031","first":"Gabe","last":"Griego","full":"Gabe Griego","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"alexander-hebert-2031","first":"Alexander","last":"Hebert","full":"Alexander Hebert","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"liam-bake-2031","first":"Liam","last":"Bake","full":"Liam Bake","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"jackson-childress-2031","first":"Jackson","last":"Childress","full":"Jackson Childress","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"dylan-perry-2031","first":"Dylan","last":"Perry","full":"Dylan Perry","grad":2031,"gradeTxt":"8","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"julio-alatorre-2032","first":"Julio","last":"Alatorre","full":"Julio Alatorre","grad":2032,"gradeTxt":"7","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"tyler-carter-2032","first":"Tyler","last":"Carter","full":"Tyler Carter","grad":2032,"gradeTxt":"7","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"christopher-fleming-2032","first":"Christopher","last":"Fleming","full":"Christopher Fleming","grad":2032,"gradeTxt":"7","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"tyler-jenelle-2032","first":"Tyler","last":"Jenelle","full":"Tyler Jenelle","grad":2032,"gradeTxt":"7","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"sincere-mann-2032","first":"Sincere","last":"Mann","full":"Sincere Mann","grad":2032,"gradeTxt":"7","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"easton-nicely-2032","first":"Easton","last":"Nicely","full":"Easton Nicely","grad":2032,"gradeTxt":"7","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"hadyn-scott-2032","first":"Hadyn","last":"Scott","full":"Hadyn Scott","grad":2032,"gradeTxt":"7","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"gavin-wilkes-2032","first":"Gavin","last":"Wilkes","full":"Gavin Wilkes","grad":2032,"gradeTxt":"7","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"nathan-hayslet-2032","first":"Nathan","last":"Hayslet","full":"Nathan Hayslet","grad":2032,"gradeTxt":"7","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"noah-holliday-2032","first":"Noah","last":"Holliday","full":"Noah Holliday","grad":2032,"gradeTxt":"7","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null},{"id":"andrew-jackson-2032","first":"Andrew","last":"Jackson","full":"Andrew Jackson","grad":2032,"gradeTxt":"7","num":null,"level":null,"p1":null,"p2":null,"pitches":null,"throws":null,"bats":null,"coach":null,"rank":null}];
-var KEY = 'wbb-depth-chart-v1';
+var ALIASES = {"caden-howell-2027":"caden-howell-2028","nate-gray-2030":"nate-gray-2031"};
+var SCHEMA = 2, KEY = 'wbb-depth-chart-v2', KEY_OLD = 'wbb-depth-chart-v1';
+var TEAMS = ['V','JV','MS'];
+var TEAM_NAME = {V:'Varsity',JV:'JV',MS:'Middle School'};
+var TEAM_PRINT = {V:'VARSITY',JV:'JV',MS:'MIDDLE SCHOOL'};
 var POSMAP = {'Outfield':'OF','Catching':'C','Middle Infield':'MIF','Corner Infield':'CNF'};
+var POS_CODES = ['C','1B','2B','3B','SS','MIF','CNF','INF','OF','LF','CF','RF','U','P','DH'];
 var FIELD = [['C','Catcher'],['1B','First base'],['2B','Second base'],['3B','Third base'],['SS','Shortstop'],['LF','Left field'],['CF','Center field'],['RF','Right field'],['DH','Designated hitter']];
 var ORDINAL = ['1st','2nd','3rd'];
 var GROUP_ORDER = ['LF','CF','RF','3B','SS','2B','1B','C','DH'];
+var FKEYS = ['first','last','grad','num','p1','p2','bats','throws','pitches','level','notes'];
+var FLABEL = {first:'first name',last:'last name',grad:'class',num:'jersey #',p1:'primary position',p2:'secondary position',bats:'bats',throws:'throws',pitches:'pitches',level:'level',notes:'notes'};
+var WORD = {R:'Right',L:'Left',S:'Switch'};
+var LEVELS = ['V','JV','V/JV','MS'];
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function abbr(s){ if(!s||s==='None') return ''; return POSMAP[s]||s; }
+function bcode(v){ if(v==='Right') return 'R'; if(v==='Left') return 'L'; if(v==='Switch'||v==='Both') return 'S'; return (v==='R'||v==='L'||v==='S')?v:''; }
+function gradeFor(g){ return 12-(g-2027); }
 
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function abbr(s){ if(!s||s==='None') return null; return POSMAP[s]||s; }
+/* ---------- slots ---------- */
+var SLOT_IDS={};
+FIELD.forEach(function(f){for(var i=0;i<3;i++) SLOT_IDS['f:'+f[0]+':'+i]=1;});
+(function(){ var i; for(i=0;i<5;i++) SLOT_IDS['p:S:'+i]=1; for(i=0;i<6;i++) SLOT_IDS['p:B:'+i]=1; SLOT_IDS['p:CL:0']=1; })();
+function groupOf(s){ var a=s.split(':'); return a[0]==='f'?('f:'+a[1]):'p'; }
+function chartOf(s){ return s.charAt(0); }
 
-/* ---------- players ---------- */
-var players = ROSTER.map(function(r){
-  var pos=[];
-  [r.p1,r.p2].forEach(function(p){var a=abbr(p); if(a&&pos.indexOf(a)<0) pos.push(a);});
+/* ---------- state ---------- */
+function freshState(){ return {v:SCHEMA,team:'V',tab:'field',showAll:{V:false,JV:false,MS:false},
+  teams:{V:{slots:{}},JV:{slots:{}},MS:{slots:{}}},edits:{added:{},patched:{},removed:{}},savedAt:null}; }
+var state=freshState();
+var ui={q:'',classes:{},pitchOnly:false,unplaced:false};
+var sel=null; // {pid, from}
+var canStore=true, migrated=null;
+function S(){ return state.teams[state.team].slots; }
+
+/* ---------- roster (embedded base + coach edits) ---------- */
+var BASE={}; ROSTER.forEach(function(b){ BASE[b.id]=b; });
+function baseForm(b){ return {first:b.first,last:b.last,grad:b.grad,num:b.num||'',p1:abbr(b.p1),p2:abbr(b.p2),
+  bats:bcode(b.bats),throws:bcode(b.throws),pitches:b.pitches||'',level:b.level||'',notes:''}; }
+function cleanFields(o,full){
+  if(!o||typeof o!=='object') return null;
+  var out={};
+  FKEYS.forEach(function(k){
+    if(!(k in o)) return;
+    var v=o[k];
+    if(k==='grad'){ v=parseInt(v,10); if(!(v>=2027&&v<=2032)) return; }
+    else {
+      v=(v==null)?'':String(v).trim();
+      if(k==='first'||k==='last'){ if(!v||v.length>40) return; }
+      else if(k==='num'){ if(!/^\d{0,3}$/.test(v)) return; }
+      else if(k==='p1'||k==='p2'){ if(v&&POS_CODES.indexOf(v)<0) return; }
+      else if(k==='bats'){ if(['','R','L','S'].indexOf(v)<0) return; }
+      else if(k==='throws'){ if(['','R','L'].indexOf(v)<0) return; }
+      else if(k==='pitches'){ if(['','Yes','No'].indexOf(v)<0) return; }
+      else if(k==='level'){ if(['','V','JV','V/JV','MS'].indexOf(v)<0) return; }
+      else if(k==='notes'){ v=v.slice(0,500); }
+    }
+    out[k]=v;
+  });
+  if(full){ if(!out.first||!out.last||!out.grad) return null; FKEYS.forEach(function(k){ if(!(k in out)) out[k]=''; }); }
+  return out;
+}
+function parseEdits(e){
+  var out={added:{},patched:{},removed:{}};
+  if(!e||typeof e!=='object') return out;
+  var add=e.added; if(Array.isArray(add)){ var m={}; add.forEach(function(a){ if(a&&a.id) m[a.id]=a; }); add=m; }
+  Object.keys(add||{}).forEach(function(id){
+    if(!/^u-[a-z0-9-]+$/i.test(id)) return;
+    var a=cleanFields(add[id],true); if(a){ a.id=id; a.created=(add[id]&&typeof add[id].created==='string')?add[id].created.slice(0,40):''; out.added[id]=a; }
+  });
+  var pt=e.patched||{};
+  Object.keys(pt).forEach(function(k){
+    var id=ALIASES[k]||k; if(!BASE[id]) return;
+    var c=cleanFields(pt[k],false); if(c&&Object.keys(c).length) out.patched[id]=c;
+  });
+  var rm=e.removed; if(Array.isArray(rm)){ var m2={}; rm.forEach(function(i){ m2[i]=true; }); rm=m2; }
+  Object.keys(rm||{}).forEach(function(id){ var k=ALIASES[id]||id; if(rm[id]&&(BASE[k]||out.added[k])) out.removed[k]=true; });
+  return out;
+}
+var players=[], byId={}, removedList=[], allById={};
+function makePlayer(id,eff,over,base,isAdded){
+  var pos=[]; [eff.p1,eff.p2].forEach(function(a){ if(a&&pos.indexOf(a)<0) pos.push(a); });
   var posSrc='self';
-  if(!pos.length && r.coach){ r.coach.forEach(function(c){ if(c&&c!=='Unlisted'&&pos.indexOf(c)<0) pos.push(c); }); posSrc='coach'; }
-  return {id:r.id,first:r.first,last:r.last,full:r.full,grad:r.grad,ms:r.grad>=2031,num:r.num||null,level:r.level||null,
-    p1:r.p1||null,p2:(r.p2&&r.p2!=='None')?r.p2:null,pitches:r.pitches||null,throws:r.throws||null,bats:r.bats||null,
-    coach:r.coach||null,rank:r.rank||null,gradeTxt:r.gradeTxt||null,pos:pos,posSrc:posSrc,isP:r.pitches==='Yes'};
-});
-var byId={}; players.forEach(function(p){byId[p.id]=p;});
-(function(){ var seen={}; players.forEach(function(p){var k=(p.first[0]+'. '+p.last).toLowerCase(); (seen[k]=seen[k]||[]).push(p);});
-  players.forEach(function(p){var k=(p.first[0]+'. '+p.last).toLowerCase(); p.short=(seen[k].length>1)?(p.first.slice(0,3)+'. '+p.last):(p.first[0]+'. '+p.last);});
-})();
-function yrTag(p){return '\u2019'+String(p.grad).slice(2);}
+  if(!pos.length&&base&&base.coach&&over.indexOf('p1')<0&&over.indexOf('p2')<0){
+    base.coach.forEach(function(c){ if(c&&c!=='Unlisted'&&pos.indexOf(c)<0) pos.push(c); }); posSrc='coach'; }
+  var nameOver=over.indexOf('first')>=0||over.indexOf('last')>=0;
+  return {id:id,first:eff.first,last:eff.last,full:(base&&!nameOver)?base.full:(eff.first+' '+eff.last),grad:eff.grad,ms:eff.grad>=2031,
+    num:eff.num||null,level:eff.level||null,p1:eff.p1||'',p2:eff.p2||'',bats:eff.bats||'',throws:eff.throws||'',pitches:eff.pitches||'',notes:eff.notes||'',
+    pos:pos,posSrc:posSrc,isP:eff.pitches==='Yes',over:over,added:!!isAdded,base:base||null,eff:eff,
+    coach:base?base.coach||null:null,rank:base?base.rank||null:null};
+}
+function rebuild(){
+  players=[]; byId={}; removedList=[]; allById={};
+  function add(id,eff,over,base,isAdded){ var p=makePlayer(id,eff,over,base,isAdded); allById[id]=p; if(state.edits.removed[id]) removedList.push(p); else { players.push(p); byId[id]=p; } }
+  ROSTER.forEach(function(b){ var patch=state.edits.patched[b.id]||{}; add(b.id,Object.assign(baseForm(b),patch),Object.keys(patch),b,false); });
+  Object.keys(state.edits.added).forEach(function(id){ add(id,state.edits.added[id],FKEYS.slice(),null,true); });
+  var seen={}; players.forEach(function(p){ var k=(p.first[0]+'. '+p.last).toLowerCase(); (seen[k]=seen[k]||[]).push(p); });
+  players.forEach(function(p){ var k=(p.first[0]+'. '+p.last).toLowerCase(); p.short=(seen[k].length>1)?(p.first.slice(0,3)+'. '+p.last):(p.first[0]+'. '+p.last); });
+  if(sel&&!byId[sel.pid]) sel=null;
+}
+function yrTag(p){ return '\u2019'+String(p.grad).slice(2); }
 function detailLines(p){
-  var L=[];
-  L.push('Class of '+p.grad+(p.gradeTxt?' \u00b7 grade '+p.gradeTxt:'')+(p.ms?' \u00b7 middle school':''));
-  if(p.num) L.push('#'+p.num+' last season'+(p.level?' ('+p.level+')':'')); else if(p.level) L.push('Last season level: '+p.level);
-  var s=[]; if(p.p1) s.push('primary '+p.p1); if(p.p2) s.push('secondary '+p.p2);
-  if(p.pitches) s.push('pitches: '+p.pitches); if(p.throws) s.push('throws '+p.throws); if(p.bats) s.push('bats '+p.bats);
-  if(s.length) L.push('Self-reported (Jan 2026): '+s.join(', '));
+  var L=[], b=p.base; function ov(k){ return p.over.indexOf(k)>=0; }
+  L.push('Class of '+p.grad+' \u00b7 grade '+gradeFor(p.grad)+(p.ms?' \u00b7 middle school':'')+(b&&ov('grad')?' (this season)':''));
+  if(b){
+    if(b.num&&!ov('num')) L.push('#'+b.num+' last season'+(b.level&&!ov('level')?' ('+b.level+')':''));
+    else if(b.level&&!ov('level')) L.push('Last season level: '+b.level);
+    var s=[];
+    if(b.p1&&!ov('p1')) s.push('primary '+b.p1);
+    if(b.p2&&b.p2!=='None'&&!ov('p2')) s.push('secondary '+b.p2);
+    if(b.pitches&&!ov('pitches')) s.push('pitches: '+b.pitches);
+    if(b.throws&&!ov('throws')) s.push('throws '+b.throws);
+    if(b.bats&&!ov('bats')) s.push('bats '+b.bats);
+    if(s.length) L.push('Self-reported (Jan 2026): '+s.join(', '));
+  }
+  var t=[];
+  function nz(k){ return p.added?!!p.eff[k]:ov(k); }
+  function val(k){ return p.eff[k]; }
+  if(b&&(ov('first')||ov('last'))) t.push('name '+p.full);
+  if(nz('num')) t.push('#'+(val('num')||'(none)'));
+  if(nz('p1')) t.push('primary '+(val('p1')||'(none)'));
+  if(nz('p2')) t.push('secondary '+(val('p2')||'(none)'));
+  if(nz('pitches')) t.push('pitches: '+(val('pitches')||'(unknown)'));
+  if(nz('throws')) t.push('throws '+(WORD[val('throws')]||'(unknown)'));
+  if(nz('bats')) t.push('bats '+(WORD[val('bats')]||'(unknown)'));
+  if(nz('level')) t.push('level '+(val('level')||'(none)'));
+  if(t.length) L.push('This season: '+t.join(', '));
+  if(p.notes) L.push('Notes (this season): '+p.notes);
   var c=[]; if(p.coach&&p.coach.length) c.push('positions '+p.coach.join(', ')); if(p.rank) c.push('pitching rank #'+p.rank);
   if(c.length) L.push('Coach depth chart (Dec 2025): '+c.join(' \u00b7 '));
   if(L.length===1) L.push('No other details on file');
   return L;
 }
-function titleText(p){return p.full+'\n'+detailLines(p).join('\n');}
+function usageLine(pid){
+  var parts=[];
+  TEAMS.forEach(function(t){ var f=0,pp=0,sl=state.teams[t].slots; for(var k in sl){ if(sl[k]===pid){ if(chartOf(k)==='f') f++; else pp++; } }
+    if(f||pp){ var a=[]; if(f) a.push('field \u00d7'+f); if(pp) a.push('pitching'); parts.push(TEAM_NAME[t]+' '+a.join(', ')); } });
+  return parts.length?('Placed: '+parts.join(' \u00b7 ')):'';
+}
+function titleText(p){ var L=detailLines(p), u=usageLine(p.id); if(u) L.push(u); return p.full+'\n'+L.join('\n'); }
 
-/* ---------- slots ---------- */
-var SLOT_IDS={};
-FIELD.forEach(function(f){for(var i=0;i<3;i++) SLOT_IDS['f:'+f[0]+':'+i]=1;});
-for(var i=0;i<5;i++) SLOT_IDS['p:S:'+i]=1;
-for(i=0;i<6;i++) SLOT_IDS['p:B:'+i]=1;
-SLOT_IDS['p:CL:0']=1;
-function groupOf(s){ var a=s.split(':'); return a[0]==='f'?('f:'+a[1]):'p'; }
-function chartOf(s){ return s.charAt(0); }
-
-/* ---------- state ---------- */
-var state={slots:{},tab:'field',showMS:false,savedAt:null};
-var ui={q:'',classes:{},pitchOnly:false,unplaced:false};
-var sel=null; // {pid, from}
-var canStore=true;
+/* ---------- persistence ---------- */
+function snapshot(){ return JSON.stringify(state); }
+function cleanSlots(slots){
+  var out={}, drop=0;
+  Object.keys(slots||{}).forEach(function(k){ var pid=slots[k]; pid=ALIASES[pid]||pid; if(SLOT_IDS[k]&&typeof pid==='string'&&byId[pid]) out[k]=pid; else drop++; });
+  return {out:out,drop:drop};
+}
 function load(){
-  try{
-    var raw=localStorage.getItem(KEY); if(!raw) return;
-    var o=JSON.parse(raw); if(!o||typeof o!=='object') return;
-    if(o.slots&&typeof o.slots==='object'){ Object.keys(o.slots).forEach(function(k){ if(SLOT_IDS[k]&&byId[o.slots[k]]) state.slots[k]=o.slots[k]; }); }
-    if(o.tab==='pitch') state.tab='pitch';
-    state.showMS=!!o.showMS; state.savedAt=o.savedAt||null;
-  }catch(e){ canStore=false; }
+  var raw=null, old=null;
+  try{ raw=localStorage.getItem(KEY); old=localStorage.getItem(KEY_OLD); }catch(e){ canStore=false; }
+  var o=null; try{ o=raw?JSON.parse(raw):null; }catch(e){ o=null; }
+  if(o&&o.v===SCHEMA&&o.teams&&typeof o.teams==='object'){
+    state.edits=parseEdits(o.edits); rebuild();
+    TEAMS.forEach(function(t){ state.teams[t].slots=cleanSlots((o.teams[t]||{}).slots).out; });
+    state.team=TEAMS.indexOf(o.team)>=0?o.team:'V'; state.tab=o.tab==='pitch'?'pitch':'field';
+    if(o.showAll) TEAMS.forEach(function(t){ state.showAll[t]=!!o.showAll[t]; });
+    state.savedAt=o.savedAt||null; return;
+  }
+  /* migration: v1 single chart -> Varsity */
+  var o1=null; try{ o1=old?JSON.parse(old):null; }catch(e){ o1=null; }
+  if(o1&&o1.slots&&typeof o1.slots==='object'){
+    var cs=cleanSlots(o1.slots); state.teams.V.slots=cs.out; state.tab=o1.tab==='pitch'?'pitch':'field';
+    state.showAll.V=!!o1.showMS; state.savedAt=o1.savedAt||null;
+    migrated={n:Object.keys(cs.out).length,drop:cs.drop};
+    try{ localStorage.setItem(KEY,snapshot()); }catch(e){ canStore=false; }
+  }
 }
 function save(){
   state.savedAt=new Date().toISOString();
-  try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ canStore=false; }
+  try{ localStorage.setItem(KEY,snapshot()); }catch(e){ canStore=false; }
   renderSaved();
 }
-function persistUI(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+function persistUI(){ try{ localStorage.setItem(KEY,snapshot()); }catch(e){} }
 function fmtTime(iso){ try{ return new Date(iso).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(e){return iso;} }
 function renderSaved(){
-  var el=document.getElementById('saved');
+  var el=$('saved');
   if(!canStore){ el.textContent='Auto-save unavailable in this browser \u2014 use Export JSON'; return; }
   el.textContent='Last saved: '+(state.savedAt?fmtTime(state.savedAt):'not yet');
 }
 
 /* ---------- queries ---------- */
-function countFor(pid,chart){ var n=0; for(var k in state.slots){ if(state.slots[k]===pid && chartOf(k)===chart) n++; } return n; }
-function findInGroup(pid,g,except){ for(var k in state.slots){ if(k!==except && state.slots[k]===pid && groupOf(k)===g) return k; } return null; }
+function countFor(pid,chart){ var n=0, sl=S(); for(var k in sl){ if(sl[k]===pid && chartOf(k)===chart) n++; } return n; }
+function findInGroup(pid,g,except){ var sl=S(); for(var k in sl){ if(k!==except && sl[k]===pid && groupOf(k)===g) return k; } return null; }
+function scopeYears(){ return state.showAll[state.team]?[2027,2028,2029,2030,2031,2032]:(state.team==='MS'?[2031,2032]:[2027,2028,2029,2030]); }
+function inScope(p){ return state.showAll[state.team]||(state.team==='MS'?p.ms:!p.ms); }
 
 /* ---------- tokens ---------- */
 function tokHTML(p,from,variant){
@@ -316,16 +476,17 @@ function tokHTML(p,from,variant){
   var chart=state.tab==='pitch'?'p':'f';
   var name=(variant==='lg')?(p.first+' '+p.last):p.short;
   var t2=''; if(p.num) t2+='<span class="no">#'+esc(p.num)+'</span>'; if(p.pos.length) t2+=esc(p.pos.join('/'));
-  if(variant==='lg'){ var x=[]; if(p.throws) x.push('Throws '+p.throws); if(p.bats) x.push('Bats '+p.bats); if(x.length) t2+=(t2?'<br>':'')+esc(x.join(' \u00b7 ')); }
-  var h='<div class="'+cls+(sel&&sel.pid===p.id&&sel.from===from?' sel':'')+(from==='pool'&&countFor(p.id,chart)?' placed':'')+'" data-pid="'+p.id+'" data-from="'+from+'" title="'+esc(titleText(p))+'" tabindex="0">';
+  if(variant==='lg'){ var x=[]; if(p.throws) x.push('Throws '+WORD[p.throws]); if(p.bats) x.push('Bats '+WORD[p.bats]); if(x.length) t2+=(t2?'<br>':'')+esc(x.join(' \u00b7 ')); }
+  var h='<div class="'+cls+(sel&&sel.pid===p.id&&sel.from===from?' sel':'')+(from==='pool'&&countFor(p.id,chart)?' placed':'')+'" data-pid="'+esc(p.id)+'" data-from="'+from+'" title="'+esc(titleText(p))+'" tabindex="0">';
   h+='<div class="t1"><span class="nm">'+esc(name)+'</span>'+(p.isP?'<span class="pb" title="Pitches">P</span>':'')+'<span class="yr">'+yrTag(p)+'</span></div>';
   if(t2) h+='<div class="t2">'+t2+'</div>';
+  h+='<button class="ed" aria-label="Edit '+esc(p.full)+'" title="Edit player" data-ed="1">\u270e</button>';
   if(from!=='pool') h+='<button class="x" aria-label="Remove '+esc(p.full)+' from this slot" data-x="1">\u00d7</button>';
-  else { var c=countFor(p.id,chart); if(c) h+='<span class="cnt" title="Spots held on this chart">'+c+'</span>'; }
+  else { var c=countFor(p.id,chart); if(c) h+='<span class="cnt" title="Spots held on this team\u2019s chart">'+c+'</span>'; }
   return h+'</div>';
 }
 function slotHTML(id,label,variant,extra){
-  var pid=state.slots[id], p=pid&&byId[pid];
+  var pid=S()[id], p=pid&&byId[pid];
   return '<div class="slot" data-slot="'+id+'" tabindex="0"><i class="rk">'+label+(extra||'')+'</i><div class="sb'+(p?' filled':'')+'">'+(p?tokHTML(p,id,variant):'')+'</div></div>';
 }
 
@@ -349,32 +510,31 @@ function renderField(){
     for(var i=0;i<3;i++) h+=slotHTML('f:'+pos+':'+i,ORDINAL[i],'sm');
     h+='</section>';
   });
-  document.getElementById('field').innerHTML=h;
+  $('field').innerHTML=h;
 }
 function renderPitch(){
-  var h='<h2>Top 5 Starters <small>ranked 1\u20135</small></h2><div class="starters">';
-  for(var i=0;i<5;i++) h+=slotHTML('p:S:'+i,'SP'+(i+1),'lg');
+  var h='<h2>Top 5 Starters <small>ranked 1\u20135</small></h2><div class="starters">', i;
+  for(i=0;i<5;i++) h+=slotHTML('p:S:'+i,'SP'+(i+1),'lg');
   h+='</div><div class="lower"><div><h2>Bullpen <small>6 spots</small></h2><div class="bullpen">';
   for(i=0;i<6;i++) h+=slotHTML('p:B:'+i,'Bullpen '+(i+1),'md');
   h+='</div></div><div class="closer"><h2>Closer <small>optional</small></h2>'+slotHTML('p:CL:0','Closer','md')+'</div></div>';
-  document.getElementById('pitch').innerHTML=h;
+  $('pitch').innerHTML=h;
 }
-var CLASSES=['2027','2028','2029','2030','MS'];
 function renderChips(){
   var h='';
-  CLASSES.forEach(function(c){ if(c==='MS'&&!state.showMS) return; h+='<button class="chip" data-class="'+c+'" aria-pressed="'+(!!ui.classes[c])+'">'+c+'</button>'; });
+  scopeYears().forEach(function(y){ h+='<button class="chip" data-class="'+y+'" aria-pressed="'+(!!ui.classes[y])+'">'+y+'</button>'; });
   h+='<button class="chip o" data-f="pit" aria-pressed="'+ui.pitchOnly+'">Pitchers only</button>';
   h+='<button class="chip o" data-f="unp" aria-pressed="'+ui.unplaced+'">Not placed</button>';
-  h+='<button class="chip o" data-f="ms" aria-pressed="'+state.showMS+'">Show MS</button>';
-  document.getElementById('chips').innerHTML=h;
+  h+='<button class="chip o" data-f="all" aria-pressed="'+!!state.showAll[state.team]+'">Show all players</button>';
+  $('chips').innerHTML=h;
 }
 function poolPlayers(){
   var chart=state.tab==='pitch'?'p':'f';
   var q=ui.q.trim().toLowerCase();
   var anyC=Object.keys(ui.classes).some(function(k){return ui.classes[k];});
   var list=players.filter(function(p){
-    if(p.ms&&!state.showMS) return false;
-    if(anyC){ var key=p.ms?'MS':String(p.grad); if(!ui.classes[key]) return false; }
+    if(!inScope(p)) return false;
+    if(anyC&&!ui.classes[String(p.grad)]) return false;
     if(ui.pitchOnly&&!p.isP) return false;
     if(ui.unplaced&&countFor(p.id,chart)) return false;
     if(q&&p.full.toLowerCase().indexOf(q)<0) return false;
@@ -390,55 +550,65 @@ function renderPool(){
   var list=poolPlayers(), h='';
   list.forEach(function(p){ h+=tokHTML(p,'pool','pool'); });
   if(!list.length) h='<div class="empty-pool">No players match.</div>';
-  var el=document.getElementById('poolList'); var st=el.scrollTop; el.innerHTML=h; el.scrollTop=st;
-  document.getElementById('poolCount').textContent=list.length+' shown';
+  var el=$('poolList'); var st=el.scrollTop; el.innerHTML=h; el.scrollTop=st;
+  $('poolCount').textContent=list.length+' shown';
+  $('poolTitle').textContent='Roster \u00b7 '+TEAM_NAME[state.team];
+  $('btnRemoved').textContent='Removed players ('+removedList.length+')';
 }
 function renderSel(){
   document.body.classList.toggle('selecting',!!sel);
   if(!sel) return;
-  var p=byId[sel.pid], L=detailLines(p);
+  var p=byId[sel.pid], L=detailLines(p), u=usageLine(p.id);
+  if(u) L.push(u);
   var h='<b>'+esc(p.full)+(p.isP?' <span class="pb" style="vertical-align:middle">P</span>':'')+'</b>';
   L.forEach(function(l){h+='<span>'+esc(l)+'</span>';});
   h+='<span style="color:#fff;font-weight:600">'+(sel.from==='pool'?'Tap a slot to place this player.':'Tap another slot to move or swap, or remove below.')+'</span>';
-  document.getElementById('selInfo').innerHTML=h;
-  document.getElementById('selRemove').style.display=sel.from==='pool'?'none':'';
+  $('selInfo').innerHTML=h;
+  $('selRemove').style.display=sel.from==='pool'?'none':'';
 }
 function renderTabs(){
   document.body.classList.toggle('tab-field',state.tab==='field'); document.body.classList.toggle('tab-pitch',state.tab==='pitch');
-  document.getElementById('tabField').setAttribute('aria-selected',state.tab==='field');
-  document.getElementById('tabPitch').setAttribute('aria-selected',state.tab==='pitch');
+  $('tabField').setAttribute('aria-selected',state.tab==='field'); $('tabPitch').setAttribute('aria-selected',state.tab==='pitch');
+  TEAMS.forEach(function(t){ $('team'+t).setAttribute('aria-selected',state.team===t); });
+  document.body.setAttribute('data-team',state.team);
+  var base='WILLIAM BYRD BASEBALL \u00b7 '+TEAM_PRINT[state.team]+' DEPTH CHART';
+  var a=document.querySelectorAll('.ptF'), b=document.querySelectorAll('.ptP'), i;
+  for(i=0;i<a.length;i++) a[i].textContent=base+' \u2014 FIELD';
+  for(i=0;i<b.length;i++) b[i].textContent=base+' \u2014 PITCHING';
+  document.title='William Byrd Baseball \u00b7 '+TEAM_NAME[state.team]+' Depth Chart';
 }
-function renderAll(){ renderTabs(); renderField(); renderPitch(); renderChips(); renderPool(); renderSel(); renderSaved(); }
+function setHdr(){ var h=document.querySelector('header.top'); if(h) document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px'); }
+function renderAll(){ renderTabs(); renderField(); renderPitch(); renderChips(); renderPool(); renderSel(); renderSaved(); setHdr(); }
 function refresh(){ renderField(); renderPitch(); renderPool(); renderSel(); }
 
 /* ---------- mutations ---------- */
-function removeFrom(slot){ delete state.slots[slot]; }
 function dedupe(slot){
-  var pid=state.slots[slot]; if(!pid) return; var g=groupOf(slot);
-  for(var k in state.slots){ if(k!==slot && state.slots[k]===pid && groupOf(k)===g) delete state.slots[k]; }
+  var sl=S(), pid=sl[slot]; if(!pid) return; var g=groupOf(slot);
+  for(var k in sl){ if(k!==slot && sl[k]===pid && groupOf(k)===g) delete sl[k]; }
 }
 function place(from,dst,pid){
   if(!SLOT_IDS[dst]) return false;
-  var occ=state.slots[dst];
+  var sl=S(), occ=sl[dst];
   if(from==='pool'){
     if(occ===pid) return false;
     var ex=findInGroup(pid,groupOf(dst),dst);
-    if(ex){ if(occ) state.slots[ex]=occ; else delete state.slots[ex]; }
-    state.slots[dst]=pid;
+    if(ex){ if(occ) sl[ex]=occ; else delete sl[ex]; }
+    sl[dst]=pid;
   } else {
     if(from===dst) return false;
-    if(state.slots[from]!==pid) return false;
-    state.slots[dst]=pid;
-    if(occ) state.slots[from]=occ; else delete state.slots[from];
+    if(sl[from]!==pid) return false;
+    sl[dst]=pid;
+    if(occ) sl[from]=occ; else delete sl[from];
     dedupe(dst); dedupe(from);
   }
   save(); return true;
 }
-function removeSlot(slot){ if(state.slots[slot]){ delete state.slots[slot]; save(); return true;} return false; }
+function removeSlot(slot){ var sl=S(); if(sl[slot]){ delete sl[slot]; save(); return true;} return false; }
+function stripPlayer(pid){ TEAMS.forEach(function(t){ var sl=state.teams[t].slots; for(var k in sl){ if(sl[k]===pid) delete sl[k]; } }); }
 
 /* ---------- toast ---------- */
 var toastT;
-function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('on');},2600); }
+function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('on');},3200); }
 
 /* ---------- selection / tap ---------- */
 function isNarrow(){ return window.matchMedia('(max-width:760px)').matches; }
@@ -449,12 +619,16 @@ function slotClick(slot){
     var pid=sel.pid, from=sel.from;
     place(from,slot,pid); sel=null; refresh(); return;
   }
-  var p=state.slots[slot]; if(p) setSel({pid:p,from:slot});
+  var p=S()[slot]; if(p) setSel({pid:p,from:slot});
 }
+var suppressUntil=0;
 document.addEventListener('click',function(e){
-  if(Date.now()<suppressUntil){ e.stopPropagation(); e.preventDefault(); return; }
   var t=e.target;
+  if(t.closest&&t.closest('#modal')) return;
+  if(Date.now()<suppressUntil){ e.stopPropagation(); e.preventDefault(); return; }
   var go=t.closest&&t.closest('[data-go]'); if(go){ setTab(go.dataset.go); return; }
+  var ed=t.closest('.ed');
+  if(ed){ var tk=ed.closest('.tok'); if(tk) openForm(tk.dataset.pid); return; }
   var x=t.closest('.x');
   if(x){ var s=x.closest('[data-slot]'); if(s){ removeSlot(s.dataset.slot); if(sel&&sel.from===s.dataset.slot) sel=null; refresh(); } return; }
   var tok=t.closest('.tok');
@@ -469,15 +643,15 @@ document.addEventListener('click',function(e){
   if(pool&&sel&&sel.from!=='pool'&&!t.closest('input,button')){ removeSlot(sel.from); sel=null; refresh(); toast('Removed from slot'); }
 });
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'&&sel){ setSel(null); return; }
+  if(e.key==='Escape'){ if(!$('modal').hidden){ closeModal(); return; } if(sel){ setSel(null); return; } }
   if((e.key==='Enter'||e.key===' ')&&(e.target.classList.contains('tok')||e.target.classList.contains('slot'))){ e.preventDefault(); e.target.click(); }
 });
 document.addEventListener('contextmenu',function(e){ if(e.target.closest&&e.target.closest('.tok')) e.preventDefault(); });
 
 /* ---------- pointer drag ---------- */
-var drag=null, suppressUntil=0;
+var drag=null;
 document.addEventListener('pointerdown',function(e){
-  var t=e.target.closest&&e.target.closest('.tok'); if(!t||e.target.closest('.x')) return;
+  var t=e.target.closest&&e.target.closest('.tok'); if(!t||e.target.closest('.x')||e.target.closest('.ed')) return;
   if(e.pointerType==='mouse'&&e.button!==0) return;
   drag={pid:t.dataset.pid,from:t.dataset.from,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,id:e.pointerId,type:e.pointerType,started:false,ready:e.pointerType!=='touch',el:t,ghost:null,timer:null};
   if(e.pointerType==='touch'){
@@ -531,53 +705,191 @@ function endDrag(drop,e){
 document.addEventListener('pointerup',function(e){ if(drag&&e.pointerId===drag.id) endDrag(true,e); else if(drag&&!drag.started){ clearTimeout(drag.timer); drag=null; } });
 document.addEventListener('pointercancel',function(e){ if(drag&&e.pointerId===drag.id) endDrag(false,e); });
 
+/* ---------- modal: add / edit / remove / restore ---------- */
+var modalEl=$('modal'), mbox=$('mbox');
+function openModal(html){ mbox.innerHTML=html; modalEl.hidden=false; document.body.classList.add('modal-open'); mbox.scrollTop=0; mbox.focus(); }
+function closeModal(){ modalEl.hidden=true; mbox.innerHTML=''; document.body.classList.remove('modal-open'); }
+modalEl.addEventListener('click',function(e){ if(e.target===modalEl) closeModal(); });
+function opts(list,cur,blank){
+  var h='<option value="">'+esc(blank)+'</option>', found=!cur;
+  list.forEach(function(o){ var on=String(o[0])===String(cur); if(on) found=true; h+='<option value="'+esc(o[0])+'"'+(on?' selected':'')+'>'+esc(o[1])+'</option>'; });
+  if(!found) h+='<option value="'+esc(cur)+'" selected>'+esc(cur)+'</option>';
+  return h;
+}
+var GRAD_OPTS=[[2027,'2027 \u00b7 senior (12th)'],[2028,'2028 \u00b7 junior (11th)'],[2029,'2029 \u00b7 sophomore (10th)'],[2030,'2030 \u00b7 freshman (9th)'],[2031,'2031 \u00b7 8th grade (MS)'],[2032,'2032 \u00b7 7th grade (MS)']];
+var POS_OPTS=POS_CODES.map(function(c){return [c,c];});
+function fieldLabel(p,k,text,control,wide){
+  var tag='';
+  if(p&&p.base&&p.over.indexOf(k)>=0){
+    var bf=baseForm(p.base)[k]; var was=(bf===''||bf==null)?'not on file':(k==='bats'||k==='throws'?(WORD[bf]||bf):bf);
+    tag='<span class="tag">this season</span>'+(k==='notes'?'':'<span class="was">last season: '+esc(was)+'</span>');
+  }
+  return '<label'+(wide?' class="wide"':'')+'><span>'+text+tag+'</span>'+control+'</label>';
+}
+function openForm(pid){
+  var p=pid?allById[pid]:null; if(pid&&!p) return;
+  var v=p?p.eff:{first:'',last:'',grad:'',num:'',p1:'',p2:'',bats:'',throws:'',pitches:'',level:'',notes:''};
+  var h='<h2 id="mTitle">'+(p?'Edit player':'Add player')+'</h2>';
+  h+='<p class="msub">'+(p?(esc(p.full)+' \u2014 changes show everywhere this player appears. '+(p.base?'Values you change are saved on this device as \u201cthis season\u201d; the rest stay as last season\u2019s data.':'Added by you \u2014 all values are \u201cthis season\u201d.')):'Values you enter are saved on this device as \u201cthis season\u201d. Leave a field blank if you don\u2019t know it.')+'</p>';
+  h+='<form id="pform" novalidate><div class="fgrid">';
+  h+=fieldLabel(p,'first','First name *','<input id="f_first" type="text" maxlength="40" autocomplete="off" value="'+esc(v.first)+'">');
+  h+=fieldLabel(p,'last','Last name *','<input id="f_last" type="text" maxlength="40" autocomplete="off" value="'+esc(v.last)+'">');
+  h+=fieldLabel(p,'grad','Grad year *','<select id="f_grad">'+opts(GRAD_OPTS,v.grad,'\u2014 select \u2014')+'</select>');
+  h+=fieldLabel(p,'num','Jersey #','<input id="f_num" type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="'+esc(v.num)+'">');
+  h+=fieldLabel(p,'p1','Primary position','<select id="f_p1">'+opts(POS_OPTS,v.p1,'\u2014')+'</select>');
+  h+=fieldLabel(p,'p2','Secondary position','<select id="f_p2">'+opts(POS_OPTS,v.p2,'\u2014')+'</select>');
+  h+=fieldLabel(p,'bats','Bats','<select id="f_bats">'+opts([['R','Right'],['L','Left'],['S','Switch']],v.bats,'\u2014')+'</select>');
+  h+=fieldLabel(p,'throws','Throws','<select id="f_throws">'+opts([['R','Right'],['L','Left']],v.throws,'\u2014')+'</select>');
+  h+=fieldLabel(p,'pitches','Pitches?','<select id="f_pitches">'+opts([['Yes','Yes'],['No','No']],v.pitches,'\u2014')+'</select>');
+  h+=fieldLabel(p,'level','Level (optional)','<select id="f_level">'+opts(LEVELS.map(function(l){return [l,l];}),v.level,'\u2014')+'</select>');
+  h+=fieldLabel(p,'notes','Notes','<textarea id="f_notes" maxlength="500" rows="3">'+esc(v.notes)+'</textarea>',true);
+  h+='</div><div class="ferr" id="ferr" role="alert"></div><div class="mbtns"><button type="submit" class="mb pri" id="fSave">Save</button><button type="button" class="mb" data-m="cancel">Cancel</button>';
+  if(p){ h+='<span class="sp"></span>'; if(p.base&&p.over.length) h+='<button type="button" class="mb" data-m="revert">Revert to last season</button>'; h+='<button type="button" class="mb dan" data-m="remove">Remove player</button>'; }
+  h+='</div></form>';
+  mbox.setAttribute('data-pid',pid||'');
+  openModal(h);
+}
+function readForm(){
+  var v={}; FKEYS.forEach(function(k){ var el=$('f_'+k); v[k]=el?String(el.value).trim():''; }); return v;
+}
+function saveForm(){
+  var pid=mbox.getAttribute('data-pid')||null, v=readForm(), err='';
+  if(!v.first||!v.last) err='First and last name are required.';
+  else if(!v.grad) err='Choose a graduation year.';
+  else if(!/^\d{0,3}$/.test(v.num)) err='Jersey # must be a number (up to 3 digits).';
+  if(err){ $('ferr').textContent=err; return; }
+  var c=cleanFields(v,true); if(!c){ $('ferr').textContent='Please check the fields.'; return; }
+  var newId=null;
+  if(!pid){
+    var dup=players.concat(removedList).filter(function(q){ return q.first.toLowerCase()===c.first.toLowerCase()&&q.last.toLowerCase()===c.last.toLowerCase(); });
+    if(dup.length&&!window.confirm('A player named '+c.first+' '+c.last+' is already on the roster'+(removedList.indexOf(dup[0])>=0?' (in Removed players \u2014 you can Restore them instead)':'')+'. Add another anyway?')) return;
+    newId='u-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
+    c.id=newId; c.created=new Date().toISOString(); state.edits.added[newId]=c;
+  } else if(state.edits.added[pid]){
+    c.id=pid; c.created=state.edits.added[pid].created||''; state.edits.added[pid]=c;
+  } else {
+    var bf=baseForm(BASE[pid]), patch={};
+    FKEYS.forEach(function(k){ if(String(c[k])!==String(bf[k])) patch[k]=c[k]; });
+    if(Object.keys(patch).length) state.edits.patched[pid]=patch; else delete state.edits.patched[pid];
+  }
+  rebuild();
+  var shownId=newId||pid, p=byId[shownId], msg;
+  if(newId){
+    if(!inScope(p)){ state.showAll[state.team]=true; }
+    sel={pid:newId,from:'pool'};
+    msg='Added '+p.full+' \u2014 tap a slot to place'+(state.showAll[state.team]&&(state.team==='MS'?!p.ms:p.ms)?' (shown because Show all players is on)':'');
+    if(isNarrow()) document.body.classList.remove('drawer');
+  } else msg='Saved changes to '+p.full;
+  save(); closeModal(); renderAll(); toast(msg);
+}
+function removePlayer(pid){
+  var p=allById[pid]; if(!p) return;
+  if(!window.confirm('Remove '+p.full+' from the roster?\n\nThey come off every chart (Varsity, JV and MS). You can bring them back from \u201cRemoved players\u201d.')) return;
+  state.edits.removed[pid]=true; stripPlayer(pid); rebuild(); save(); closeModal(); renderAll(); toast('Removed '+p.full+' \u2014 restore from \u201cRemoved players\u201d');
+}
+function openRemoved(){
+  var h='<h2 id="mTitle">Removed players</h2><p class="msub">Removed players are off every chart. Restoring puts them back in the roster pool (their old chart spots are not restored).</p><div class="rmlist">';
+  if(!removedList.length) h+='<div class="empty-pool">No removed players.</div>';
+  removedList.slice().sort(function(a,b){ return a.last.localeCompare(b.last); }).forEach(function(p){
+    h+='<div class="rmrow" data-rid="'+esc(p.id)+'"><b>'+esc(p.full)+'<small>Class of '+p.grad+(p.added?' \u00b7 added this season':'')+'</small></b><button class="mb pri" data-m="restore" data-id="'+esc(p.id)+'">Restore</button></div>';
+  });
+  h+='</div><div class="mbtns"><button class="mb" data-m="cancel">Close</button></div>';
+  mbox.setAttribute('data-pid',''); openModal(h);
+}
+mbox.addEventListener('click',function(e){
+  var b=e.target.closest('[data-m]'); if(!b) return; var m=b.dataset.m, pid=mbox.getAttribute('data-pid');
+  if(m==='cancel') closeModal();
+  else if(m==='remove') removePlayer(pid);
+  else if(m==='revert'){ if(window.confirm('Revert this player to last season\u2019s data? Your \u201cthis season\u201d changes to them will be discarded.')){ delete state.edits.patched[pid]; rebuild(); save(); closeModal(); renderAll(); toast('Reverted to last season\u2019s data'); } }
+  else if(m==='restore'){ var id=b.dataset.id, p=allById[id]; delete state.edits.removed[id]; rebuild(); save(); renderAll(); openRemoved(); toast('Restored '+(p?p.full:'player')); }
+});
+mbox.addEventListener('submit',function(e){ e.preventDefault(); saveForm(); });
+$('btnAdd').addEventListener('click',function(){ openForm(null); });
+$('btnRemoved').addEventListener('click',openRemoved);
+$('selEdit').addEventListener('click',function(){ if(sel) openForm(sel.pid); });
+
 /* ---------- controls ---------- */
 function setTab(t){ state.tab=t==='pitch'?'pitch':'field'; sel=null; persistUI(); renderTabs(); refresh(); window.scrollTo(0,0); }
-document.getElementById('tabField').addEventListener('click',function(){setTab('field');});
-document.getElementById('tabPitch').addEventListener('click',function(){setTab('pitch');});
-document.getElementById('btnPool').addEventListener('click',function(){ document.body.classList.toggle('drawer'); });
-document.getElementById('q').addEventListener('input',function(e){ ui.q=e.target.value; renderPool(); });
-document.getElementById('chips').addEventListener('click',function(e){
+function setTeam(t){ if(TEAMS.indexOf(t)<0) return; state.team=t; sel=null; ui.classes={}; persistUI(); renderAll(); window.scrollTo(0,0); }
+$('tabField').addEventListener('click',function(){setTab('field');});
+$('tabPitch').addEventListener('click',function(){setTab('pitch');});
+TEAMS.forEach(function(t){ $('team'+t).addEventListener('click',function(){ setTeam(t); }); });
+$('btnPool').addEventListener('click',function(){ document.body.classList.toggle('drawer'); });
+$('q').addEventListener('input',function(e){ ui.q=e.target.value; renderPool(); });
+$('chips').addEventListener('click',function(e){
   var b=e.target.closest('.chip'); if(!b) return;
   if(b.dataset.class){ ui.classes[b.dataset.class]=!ui.classes[b.dataset.class]; }
   else if(b.dataset.f==='pit') ui.pitchOnly=!ui.pitchOnly;
   else if(b.dataset.f==='unp') ui.unplaced=!ui.unplaced;
-  else if(b.dataset.f==='ms'){ state.showMS=!state.showMS; if(!state.showMS) ui.classes['MS']=false; persistUI(); }
+  else if(b.dataset.f==='all'){ state.showAll[state.team]=!state.showAll[state.team]; ui.classes={}; persistUI(); }
   renderChips(); renderPool();
 });
-document.getElementById('selCancel').addEventListener('click',function(){ setSel(null); });
-document.getElementById('selRemove').addEventListener('click',function(){ if(sel&&sel.from!=='pool'){ removeSlot(sel.from); sel=null; refresh(); toast('Removed from slot'); } });
-document.getElementById('btnReset').addEventListener('click',function(){
-  if(window.confirm('Reset the depth chart? This clears every slot on both the Field and Pitching charts.')){ state.slots={}; sel=null; save(); refresh(); toast('Chart reset'); }
+$('selCancel').addEventListener('click',function(){ setSel(null); });
+$('selRemove').addEventListener('click',function(){ if(sel&&sel.from!=='pool'){ removeSlot(sel.from); sel=null; refresh(); toast('Removed from slot'); } });
+$('btnReset').addEventListener('click',function(){
+  if(window.confirm('Reset the '+TEAM_NAME[state.team]+' depth chart? This clears every slot on the '+TEAM_NAME[state.team]+' Field and Pitching charts. Other teams and roster edits are kept.')){ state.teams[state.team].slots={}; sel=null; save(); refresh(); toast(TEAM_NAME[state.team]+' chart reset'); }
 });
-document.getElementById('btnPrint').addEventListener('click',function(){ stampDate(); window.print(); });
+$('btnPrint').addEventListener('click',function(){ stampDate(); window.print(); });
 window.addEventListener('beforeprint',stampDate);
+window.addEventListener('resize',setHdr);
 function stampDate(){ var d=new Date().toLocaleDateString([], {year:'numeric',month:'short',day:'numeric'}); var n=document.querySelectorAll('.pdate'); for(var i=0;i<n.length;i++) n[i].textContent='Printed '+d; }
-document.getElementById('btnExport').addEventListener('click',function(){
-  var out={app:'wbb-depth-chart',version:1,exportedAt:new Date().toISOString(),slots:state.slots,
-    readable:Object.keys(state.slots).map(function(k){return {slot:k,player:byId[state.slots[k]].full};})};
-  var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
-  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='byrd-depth-chart-'+(function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);})(new Date())+'.json';
-  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},500); toast('Exported');
-});
-document.getElementById('btnImport').addEventListener('click',function(){ document.getElementById('fileIn').click(); });
-document.getElementById('fileIn').addEventListener('change',function(e){
+function dstamp(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function download(name,text,type){
+  var blob=new Blob([text],{type:type}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},500);
+}
+function exportObj(){
+  var out={app:'wbb-depth-chart',version:SCHEMA,exportedAt:new Date().toISOString(),teams:{},
+    roster:{added:Object.keys(state.edits.added).map(function(k){return state.edits.added[k];}),patched:state.edits.patched,removed:Object.keys(state.edits.removed)},readable:{}};
+  TEAMS.forEach(function(t){
+    var sl=state.teams[t].slots; out.teams[t]={slots:sl};
+    out.readable[t]=Object.keys(sl).map(function(k){ var p=allById[sl[k]]; return {slot:k,player:p?p.full:sl[k]}; });
+  });
+  return out;
+}
+$('btnExport').addEventListener('click',function(){ download('byrd-depth-chart-'+dstamp()+'.json',JSON.stringify(exportObj(),null,2),'application/json'); toast('Exported all teams + roster edits'); });
+function csvCell(v){ v=(v==null)?'':String(v); return /[",\r\n]/.test(v)?('"'+v.replace(/"/g,'""')+'"'):v; }
+function rosterCSV(){
+  var cols=['first_name','last_name','grad_year','grade','school_level','jersey_number','primary_position','secondary_position','bats','throws','pitches','level','notes','status','source','this_season_fields'];
+  var rows=[cols.join(',')];
+  players.concat(removedList).sort(function(a,b){ return a.grad-b.grad||a.last.localeCompare(b.last)||a.first.localeCompare(b.first); }).forEach(function(p){
+    var fields=p.added?'(all)':p.over.map(function(k){return FLABEL[k];}).join('; ');
+    rows.push([p.first,p.last,p.grad,gradeFor(p.grad),p.ms?'MS':'HS',p.num||'',p.p1,p.p2,WORD[p.bats]||'',WORD[p.throws]||'',p.pitches,p.level||'',p.notes,
+      state.edits.removed[p.id]?'removed':'active',p.added?'added this season':(p.over.length?'last season data + this season edits':'last season data'),fields].map(csvCell).join(','));
+  });
+  return '\ufeff'+rows.join('\r\n')+'\r\n';
+}
+$('btnCsv').addEventListener('click',function(){ download('byrd-roster-'+dstamp()+'.csv',rosterCSV(),'text/csv'); toast('Exported roster CSV'); });
+$('btnImport').addEventListener('click',function(){ $('fileIn').click(); });
+$('fileIn').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
   var r=new FileReader();
   r.onload=function(){
+    var prevEdits=state.edits;
     try{
       var o=JSON.parse(r.result);
-      if(!o||o.app!=='wbb-depth-chart'||!o.slots||typeof o.slots!=='object') throw new Error('Not a Byrd depth chart file');
-      var ok={},n=0,skip=0;
-      Object.keys(o.slots).forEach(function(k){ if(SLOT_IDS[k]&&byId[o.slots[k]]){ ok[k]=o.slots[k]; n++; } else skip++; });
-      if(!window.confirm('Replace the current chart with the imported one ('+n+' placements'+(skip?', '+skip+' skipped':'')+')?')) return;
-      state.slots=ok; sel=null; save(); refresh(); toast('Imported '+n+' placements'+(skip?' ('+skip+' skipped)':''));
-    }catch(err){ toast('Import failed: '+err.message); }
+      if(!o||o.app!=='wbb-depth-chart') throw new Error('Not a Byrd depth chart file');
+      var newTeams={}, n=0, skip=0, msg, replaceEdits=false;
+      if(o.version>=2&&o.teams&&typeof o.teams==='object'){
+        replaceEdits=true; state.edits=parseEdits(o.roster); rebuild();
+        TEAMS.forEach(function(t){ var cs=cleanSlots((o.teams[t]||{}).slots); newTeams[t]=cs.out; n+=Object.keys(cs.out).length; skip+=cs.drop; });
+        msg='Replace ALL team charts (Varsity, JV, MS) and roster edits with the imported file?\n'+n+' placements'+(skip?', '+skip+' skipped':'')+'; '+
+          Object.keys(state.edits.added).length+' added, '+Object.keys(state.edits.patched).length+' edited, '+Object.keys(state.edits.removed).length+' removed players.';
+      } else if(o.slots&&typeof o.slots==='object'){
+        var cs1=cleanSlots(o.slots); newTeams.V=cs1.out; n=Object.keys(cs1.out).length; skip=cs1.drop;
+        msg='This is an older single-chart file. Replace the Varsity chart with it ('+n+' placements'+(skip?', '+skip+' skipped':'')+')? Other teams and roster edits are kept.';
+      } else throw new Error('Not a Byrd depth chart file');
+      if(!window.confirm(msg)){ if(replaceEdits){ state.edits=prevEdits; rebuild(); } return; }
+      TEAMS.forEach(function(t){ if(newTeams[t]) state.teams[t].slots=newTeams[t]; });
+      if(replaceEdits) TEAMS.forEach(function(t){ var sl=state.teams[t].slots; for(var k in sl){ if(!byId[sl[k]]) delete sl[k]; } });
+      sel=null; save(); renderAll(); toast('Imported '+n+' placements'+(skip?' ('+skip+' skipped)':''));
+    }catch(err){ state.edits=prevEdits; rebuild(); toast('Import failed: '+err.message); }
   };
   r.readAsText(f); e.target.value='';
 });
 
-load(); renderAll();
+rebuild(); load(); renderAll();
+if(migrated){ toast('Loaded your saved chart into Varsity ('+migrated.n+' placements'+(migrated.drop?'; '+migrated.drop+' skipped \u2014 player no longer on roster':'')+')'); }
 })();
 </script>
 </body>
